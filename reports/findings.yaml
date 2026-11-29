@@ -1,0 +1,53 @@
+group_id: G148
+problem_id: MP200
+data_issues:
+  leaking_column:
+    present: true
+    column: cash_reloaded_next_day
+  unit_mixup:
+    present: true
+    column: avg_ticket_rs
+    group_value: Market
+    factor: 0.001
+  sentinel_value:
+    present: false
+    column: null
+    value: null
+    count: null
+  duplicate_rows:
+    present: true
+    count: 39
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null
+    end_date: null
+  target_typos:
+    present: true
+    count: 14
+  spelling_variants:
+    present: false
+    column: null
+    true_levels: null
+tracking:
+  experiment_name: mp200-atm-cash-demand
+  best_run_id: 050f18cda78e464880b4aabe8185e0b9
+  registered_model_name: mp200-cash-demand-model
+  champion_version: 2
+monitoring:
+  psi:
+    nearby_shops: 4.3284
+    days_to_salary: 0.0595
+    footfall_index: 0.0554
+    distance_to_market_km: 0.0274
+    avg_ticket_rs: 0.0118
+    other_atms_1km: 0.0321
+  most_drifted_feature: nearby_shops
+  mae_by_group:
+    Highway: 256.7921
+    Market: 33.4108
+    Residential: 28.3083
+  worst_served_group: Highway
+  mae_v1_on_check: 95.1545
+  mae_v2_on_check: 68.6503
+  decision: promote
