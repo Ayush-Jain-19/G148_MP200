@@ -1,0 +1,23 @@
+{
+  "psi": {
+    "nearby_shops": 4.3284,
+    "days_to_salary": 0.0595,
+    "footfall_index": 0.0554,
+    "distance_to_market_km": 0.0274,
+    "avg_ticket_rs": 0.0118,
+    "other_atms_1km": 0.0321
+  },
+  "most_drifted_feature": "nearby_shops",
+  "mae_by_group": {
+    "Highway": 256.7921,
+    "Market": 33.4108,
+    "Residential": 28.3083
+  },
+  "worst_served_group": "Highway",
+  "mae_v1_on_check": 95.1545,
+  "mae_v2_on_check": 68.6503,
+  "relative_improvement": 0.2785,
+  "decision": "promote",
+  "champion_version": 2,
+  "v2_run_id": "fffd6c7ce1db4231acbc7df391417072"
+}
