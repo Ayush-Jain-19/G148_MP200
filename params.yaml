@@ -1,0 +1,69 @@
+project:
+  group_id: G148
+  problem_id: MP200
+
+data:
+  raw_train_path: data/raw/train.csv
+  raw_later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  cleaned_train_path: data/processed/train_cleaned.csv
+  predictions_path: predictions/holdout_predictions.csv
+  findings_path: reports/findings.yaml
+
+schema:
+  target: withdrawal_thousand_rs
+  leaking_columns:
+    - cash_reloaded_next_day
+  id_columns:
+    - record_id
+    - date
+  numeric_features:
+    - nearby_shops
+    - days_to_salary
+    - footfall_index
+    - distance_to_market_km
+    - avg_ticket_rs
+    - other_atms_1km
+  categorical_features:
+    - atm_type
+    - area
+
+cleaning:
+  unit_mixup_column: avg_ticket_rs
+  unit_mixup_area: Market
+  unit_mixup_multiplier: 1000.0
+  target_typo_threshold: 1500.0
+  target_typo_divisor: 10.0
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp200-atm-cash-demand
+  registered_model_name: mp200-cash-demand-model
+  champion_alias: champion
+  model_artifact_path: models/model.joblib
+
+training:
+  random_state: 42
+  cv_folds: 5
+  candidates:
+    - name: ridge_alpha_1
+      model_type: ridge
+      alpha: 1.0
+    - name: poly_ridge_a5
+      model_type: poly_ridge
+      degree: 2
+      alpha: 5.0
+    - name: random_forest_150
+      model_type: random_forest
+      n_estimators: 150
+      max_depth: 12
+    - name: gbr_200_lr05
+      model_type: gbr
+      n_estimators: 200
+      max_depth: 4
+      learning_rate: 0.05
+
+monitoring:
+  psi_bins: 10
+  retrain_train_fraction: 0.70
+  promotion_min_improvement: 0.15
