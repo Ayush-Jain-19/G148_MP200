@@ -1,0 +1,14 @@
+{
+  "experiment_name": "mp200-atm-cash-demand",
+  "registered_model_name": "mp200-cash-demand-model",
+  "best_run_id": "050f18cda78e464880b4aabe8185e0b9",
+  "best_candidate": {
+    "name": "poly_ridge_a5",
+    "model_type": "poly_ridge",
+    "degree": 2,
+    "alpha": 5.0
+  },
+  "v1_version": "1",
+  "mae_cv": 29.6168,
+  "data_sha256": "fe8868a0888993cd9933c637143c36943bdd6859d26007240eda32820845d6af"
+}
